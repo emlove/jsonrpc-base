@@ -11,7 +11,6 @@ This is a compact and simple JSON-RPC client implementation interface python cod
 Main Features
 -------------
 
-* Python 3.7 - 3.12 compatible
 * Supports nested namespaces (eg. `app.users.getUsers()`)
 * 100% test coverage
 
@@ -26,6 +25,11 @@ Install the Python tox package and run ``tox``, it'll test this package with var
 
 Changelog
 ---------
+2.3.0 (2026-11-30)
+~~~~~~~~~~~~~~~~~~
+- Show the text of the reason in a transport error `(#10) <https://github.com/emlove/jsonrpc-base/pull/10>`_ `@olympia <https://github.com/olympia>`_
+- Raise ProtocolError for an error member that is not an object `(#11) <https://github.com/emlove/jsonrpc-base/pull/11>`_ `@olympia <https://github.com/olympia>`_
+
 2.2.0 (2023-12-11)
 ~~~~~~~~~~~~~~~~~~
 - Omit params attribute when empty `(#9) <https://github.com/emlove/jsonrpc-base/pull/9>`_ `@Makman2 <https://github.com/Makman2>`_
