@@ -1,3 +1,4 @@
+import copyreg
 import inspect
 import json
 import logging
@@ -36,6 +37,11 @@ class TransportError(JSONRPCError):
         if len(self.args) < 2:
             return super(TransportError, self).__str__()
         return ': '.join(_argument_text(arg) for arg in self.args)
+
+    def __reduce__(self):
+        # The constructor reads a second argument as the message
+        return (copyreg.__newobj__, (type(self), *self.args),
+                self.__dict__ or None)
 
 
 class ProtocolError(JSONRPCError):
