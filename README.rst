@@ -25,6 +25,11 @@ Install the Python tox package and run ``tox``, it'll test this package with var
 
 Changelog
 ---------
+2.4.0 (2026-12-10)
+~~~~~~~~~~~~~~~~~~
+- Let a keyword argument be named self `(#12) <https://github.com/emlove/jsonrpc-base/pull/12>`_ `@olympia <https://github.com/olympia>`_
+- Let a transport error with more arguments be copied and pickled `(#13) <https://github.com/emlove/jsonrpc-base/pull/13>`_ `@olympia <https://github.com/olympia>`_
+
 2.3.0 (2026-11-30)
 ~~~~~~~~~~~~~~~~~~
 - Show the text of the reason in a transport error `(#10) <https://github.com/emlove/jsonrpc-base/pull/10>`_ `@olympia <https://github.com/olympia>`_

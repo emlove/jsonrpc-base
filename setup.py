@@ -9,7 +9,7 @@ except ImportError:
 
 setup(
     name='jsonrpc-base',
-    version='2.3.0',
+    version='2.4.0',
     author='Emily Love Watson',
     author_email='emily@emlove.me',
     packages=('jsonrpc_base',),
