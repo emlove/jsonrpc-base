@@ -1,5 +1,7 @@
 import collections
+import copy
 import json
+import pickle
 import traceback
 
 import pytest
@@ -313,6 +315,31 @@ def test_transport_error_text_lets_base_exceptions_through():
     """Test the text does not swallow what is not an Exception."""
     with pytest.raises(MockStop):
         str(TransportError('Transport Error', None, MockStoppingError()))
+
+
+@pytest.mark.parametrize('duplicate', [
+    copy.copy,
+    copy.deepcopy,
+    lambda error: pickle.loads(pickle.dumps(error, 0)),
+    lambda error: pickle.loads(pickle.dumps(error, pickle.HIGHEST_PROTOCOL)),
+], ids=['copy', 'deepcopy', 'pickle_0', 'pickle_highest'])
+@pytest.mark.parametrize('args', [
+    ('Transport Error',),
+    ('Transport Error', jsonrpc_base.Request('foo')),
+    ('Transport Error', jsonrpc_base.Request('foo'),
+     MockTransportError('boom')),
+    ('Transport Error', None, MockTransportError('boom')),
+], ids=['text', 'message', 'message_and_reason', 'reason'])
+def test_transport_error_copy(duplicate, args):
+    """Test a transport error keeps its arguments when copied or pickled."""
+    error = TransportError(*args)
+    error.retry = True
+    copied = duplicate(error)
+
+    assert type(copied) is TransportError
+    assert repr(copied.args) == repr(error.args)
+    assert str(copied) == str(error)
+    assert copied.retry is True
 
 
 def test_forbid_private_methods(server):
