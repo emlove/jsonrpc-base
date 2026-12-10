@@ -401,6 +401,19 @@ def test_calls(server):
     server.foobar(**{'foo': 'bar'})
 
 
+def test_self_keyword_argument(server):
+    def handler(message):
+        assert message.params == {'self': 1}
+        return {
+            "jsonrpc": "2.0",
+            "result": None,
+            "id": 1,
+        }
+
+    server._handler = handler
+    server.foobar(self=1)
+
+
 def test_notification(server):
     # Verify that we ignore the server response
     def handler(message):

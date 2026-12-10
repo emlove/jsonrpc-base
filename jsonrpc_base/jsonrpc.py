@@ -294,7 +294,7 @@ class Method(object):
         return Method(self.__request_method, self.__register_method,
                       "%s.%s" % (self.__method_name, method_name))
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, /, *args, **kwargs):
         return self.__request_method(self.__method_name, args, kwargs)
 
     def __setattr__(self, method_name, callback):
